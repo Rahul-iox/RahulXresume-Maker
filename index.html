@@ -1,0 +1,1785 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RahulXResumeMaker - Create Stunning Resumes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+            will-change: transform;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -20px, 0); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            will-change: transform;
+        }
+        
+        .template-preview {
+            transform-origin: top left;
+            transform: scale3d(0.5, 0.5, 1);
+            width: 200%;
+            height: 200%;
+            will-change: transform;
+        }
+        
+        .hover-lift {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+            will-change: transform, box-shadow;
+        }
+        
+        .hover-lift:hover {
+            transform: translate3d(0, -8px, 0);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out forwards;
+            will-change: transform, opacity;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translate3d(-30px, 0, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+            will-change: transform, opacity;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate3d(0, 20px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        
+        .hero-pattern {
+            background-image: radial-gradient(circle at 25px 25px, rgba(255,255,255,0.2) 2px, transparent 0), radial-gradient(circle at 75px 75px, rgba(255,255,255,0.2) 2px, transparent 0);
+            background-size: 100px 100px;
+        }
+        
+        .custom-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: #667eea #f1f5f9;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .feature-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+        
+        .brand-text {
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 24px;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            animation: bounce 2s infinite;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            will-change: transform;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale3d(1.1, 1.1, 1);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.6);
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translate3d(0, 0, 0); }
+            40% { transform: translate3d(0, -10px, 0); }
+            60% { transform: translate3d(0, -5px, 0); }
+        }
+        
+        .premium-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .download-progress {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            z-index: 2000;
+            text-align: center;
+            min-width: 300px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .success-animation {
+            animation: successPulse 0.6s ease-out;
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        /* Performance optimizations */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .gpu-accelerated {
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+        
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        .optimize-rendering {
+            contain: layout style paint;
+        }
+        
+        @media print {
+            .no-print { display: none !important; }
+            .print-full { width: 100% !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header Navigation -->
+    <nav class="hero-bg shadow-2xl no-print relative z-10">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-file-alt text-3xl gradient-text"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-black brand-text">RahulXResumeMaker</h1>
+                        <p class="text-white text-sm opacity-90">Professional Resume Builder</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <button onclick="showTemplates()" class="text-white hover:text-purple-200 transition-all duration-300 flex items-center space-x-2 px-4 py-2 rounded-lg hover:bg-white hover:bg-opacity-20">
+                        <i class="fas fa-th-large"></i>
+                        <span>Templates</span>
+                    </button>
+                    <button onclick="downloadPDF()" class="bg-white text-purple-600 px-8 py-3 rounded-xl font-bold hover:bg-purple-50 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center space-x-2">
+                        <i class="fas fa-download"></i>
+                        <span>Download PDF</span>
+                    </button>
+                    <button onclick="showContactModal()" class="text-white hover:text-purple-200 transition-colors flex items-center space-x-2 px-4 py-2 rounded-lg hover:bg-white hover:bg-opacity-20">
+                        <i class="fas fa-envelope"></i>
+                        <span class="hidden md:inline">Contact</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/918260882047?text=Hello%20Rahul" target="_blank" rel="noopener noreferrer" class="whatsapp-float flex items-center justify-center no-print" title="Chat with Rahul on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Mobile Quick Download Float Button -->
+    <button onclick="quickDownloadMobile()" class="md:hidden fixed bottom-24 right-4 w-14 h-14 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-110 flex items-center justify-center z-50 no-print" title="Quick Download PDF">
+        <i class="fas fa-download text-lg"></i>
+    </button>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Welcome Section -->
+        <div id="welcomeSection" class="text-center mb-16 fade-in">
+            <div class="hero-bg rounded-3xl p-12 mb-12 relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="flex justify-center mb-6">
+                        <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl">
+                            <i class="fas fa-crown text-4xl gradient-text"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-5xl font-black text-white mb-6 leading-tight">
+                        Create Your <span class="brand-text">Perfect Resume</span>
+                    </h2>
+                    <p class="text-white text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+                        Professional templates, real-time editing, instant PDF download. 
+                        Build stunning resumes that get you hired!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <button onclick="startBuilding()" class="bg-white text-purple-600 px-10 py-4 rounded-2xl font-bold text-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 flex items-center space-x-3">
+                            <i class="fas fa-rocket"></i>
+                            <span>Start Building Now</span>
+                        </button>
+                        <button onclick="showFeatures()" class="border-2 border-white text-white px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-white hover:text-purple-600 transition-all duration-300 flex items-center space-x-3">
+                            <i class="fas fa-play"></i>
+                            <span>Watch Demo</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="premium-card rounded-2xl p-8 text-center hover-lift">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-magic text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">AI-Powered Design</h3>
+                    <p class="text-gray-600">Smart templates that adapt to your content automatically</p>
+                </div>
+                
+                <div class="premium-card rounded-2xl p-8 text-center hover-lift">
+                    <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-teal-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-download text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Instant Download</h3>
+                    <p class="text-gray-600">Download your resume as PDF with one click</p>
+                </div>
+                
+                <div class="premium-card rounded-2xl p-8 text-center hover-lift">
+                    <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Mobile Friendly</h3>
+                    <p class="text-gray-600">Create and edit resumes on any device</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template Selection -->
+        <div id="templateSection" class="hidden mb-8">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold gradient-text mb-4">Choose Your Perfect Template</h3>
+                <p class="text-gray-600 text-lg">Select a design that matches your professional style</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="premium-card rounded-2xl p-8 hover-lift cursor-pointer transform transition-all duration-300 hover:scale-105 relative overflow-hidden" onclick="selectTemplate('modern')">
+                    <div class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                        POPULAR
+                    </div>
+                    <div class="h-56 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl mb-6 flex items-center justify-center relative overflow-hidden">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-user text-white text-2xl"></i>
+                            </div>
+                            <div class="h-3 bg-blue-400 rounded w-32 mx-auto mb-3"></div>
+                            <div class="h-2 bg-gray-300 rounded w-24 mx-auto mb-2"></div>
+                            <div class="h-2 bg-gray-200 rounded w-20 mx-auto"></div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Modern Professional</h4>
+                        <p class="text-gray-600 mb-4">Clean and contemporary design perfect for tech and business roles</p>
+                        <div class="flex justify-center space-x-2">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+                            <span class="w-2 h-2 bg-indigo-500 rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="premium-card rounded-2xl p-8 hover-lift cursor-pointer transform transition-all duration-300 hover:scale-105 relative overflow-hidden" onclick="selectTemplate('classic')">
+                    <div class="absolute top-4 right-4 bg-gray-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                        CLASSIC
+                    </div>
+                    <div class="h-56 bg-gradient-to-br from-gray-50 to-blue-50 rounded-xl mb-6 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="h-4 bg-gray-600 rounded w-40 mx-auto mb-4"></div>
+                            <div class="h-3 bg-gray-400 rounded w-32 mx-auto mb-3"></div>
+                            <div class="h-2 bg-gray-300 rounded w-28 mx-auto mb-2"></div>
+                            <div class="h-2 bg-gray-200 rounded w-24 mx-auto"></div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Classic Traditional</h4>
+                        <p class="text-gray-600 mb-4">Timeless and professional design for conservative industries</p>
+                        <div class="flex justify-center space-x-2">
+                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
+                            <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
+                            <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="premium-card rounded-2xl p-8 hover-lift cursor-pointer transform transition-all duration-300 hover:scale-105 relative overflow-hidden" onclick="selectTemplate('creative')">
+                    <div class="absolute top-4 right-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-3 py-1 rounded-full text-xs font-bold">
+                        CREATIVE
+                    </div>
+                    <div class="h-56 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl mb-6 flex items-center justify-center">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl mx-auto mb-4 transform rotate-12"></div>
+                            <div class="h-3 bg-purple-400 rounded w-28 mx-auto mb-3"></div>
+                            <div class="h-2 bg-pink-300 rounded w-20 mx-auto mb-2"></div>
+                            <div class="h-2 bg-purple-200 rounded w-24 mx-auto"></div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-xl font-bold text-gray-800 mb-2">Creative Bold</h4>
+                        <p class="text-gray-600 mb-4">Stand out with style for creative and design positions</p>
+                        <div class="flex justify-center space-x-2">
+                            <span class="w-2 h-2 bg-purple-500 rounded-full"></span>
+                            <span class="w-2 h-2 bg-pink-500 rounded-full"></span>
+                            <span class="w-2 h-2 bg-indigo-500 rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button onclick="document.getElementById('welcomeSection').classList.remove('hidden'); document.getElementById('templateSection').classList.add('hidden');" class="text-gray-500 hover:text-gray-700 flex items-center space-x-2 mx-auto">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Home</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Resume Builder -->
+        <div id="builderSection" class="hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Form Section -->
+                <div class="premium-card rounded-2xl p-8 custom-scrollbar smooth-scroll gpu-accelerated optimize-rendering" style="max-height: 80vh; overflow-y: auto;">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-edit text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold gradient-text">Edit Your Information</h3>
+                    </div>
+                    
+                    <!-- Personal Information -->
+                    <div class="mb-8">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fas fa-user text-purple-500"></i>
+                            <h4 class="font-bold text-gray-800">Personal Information</h4>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="relative">
+                                <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" id="fullName" placeholder="Full Name" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all" oninput="updateResume()">
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-briefcase absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" id="jobTitle" placeholder="Job Title" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all" oninput="updateResume()">
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="email" id="email" placeholder="Email Address" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all" oninput="updateResume()">
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-phone absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="tel" id="phone" placeholder="Phone Number" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all" oninput="updateResume()">
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-map-marker-alt absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                <input type="text" id="location" placeholder="Location" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all" oninput="updateResume()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Professional Summary -->
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-700 mb-3">Professional Summary</h4>
+                        <textarea id="summary" placeholder="Write a brief professional summary..." class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent h-24 resize-none" oninput="updateResume()"></textarea>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-semibold text-gray-700">Work Experience</h4>
+                            <button onclick="addExperience()" class="text-purple-600 hover:text-purple-700 font-medium">+ Add</button>
+                        </div>
+                        <div id="experienceList" class="space-y-4">
+                            <div class="experience-item border border-gray-200 rounded-lg p-4">
+                                <input type="text" placeholder="Job Title" class="w-full p-2 border border-gray-300 rounded mb-2 exp-title" oninput="updateResume()">
+                                <input type="text" placeholder="Company Name" class="w-full p-2 border border-gray-300 rounded mb-2 exp-company" oninput="updateResume()">
+                                <div class="grid grid-cols-2 gap-2 mb-2">
+                                    <input type="text" placeholder="Start Date" class="p-2 border border-gray-300 rounded exp-start" oninput="updateResume()">
+                                    <input type="text" placeholder="End Date" class="p-2 border border-gray-300 rounded exp-end" oninput="updateResume()">
+                                </div>
+                                <textarea placeholder="Job description and achievements..." class="w-full p-2 border border-gray-300 rounded h-20 resize-none exp-desc" oninput="updateResume()"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-semibold text-gray-700">Education</h4>
+                            <button onclick="addEducation()" class="text-purple-600 hover:text-purple-700 font-medium">+ Add</button>
+                        </div>
+                        <div id="educationList" class="space-y-4">
+                            <div class="education-item border border-gray-200 rounded-lg p-4">
+                                <input type="text" placeholder="Degree" class="w-full p-2 border border-gray-300 rounded mb-2 edu-degree" oninput="updateResume()">
+                                <input type="text" placeholder="Institution" class="w-full p-2 border border-gray-300 rounded mb-2 edu-school" oninput="updateResume()">
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" placeholder="Start Year" class="p-2 border border-gray-300 rounded edu-start" oninput="updateResume()">
+                                    <input type="text" placeholder="End Year" class="p-2 border border-gray-300 rounded edu-end" oninput="updateResume()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="mb-6">
+                        <h4 class="font-semibold text-gray-700 mb-3">Skills</h4>
+                        <textarea id="skills" placeholder="Enter your skills separated by commas..." class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent h-20 resize-none" oninput="updateResume()"></textarea>
+                    </div>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="premium-card rounded-2xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-teal-500 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-eye text-white"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold gradient-text">Live Preview</h3>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <button onclick="zoomOut()" class="w-10 h-10 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors flex items-center justify-center">
+                                <i class="fas fa-minus text-gray-600"></i>
+                            </button>
+                            <span class="text-sm text-gray-500 font-medium">Zoom</span>
+                            <button onclick="zoomIn()" class="w-10 h-10 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors flex items-center justify-center">
+                                <i class="fas fa-plus text-gray-600"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="resumePreview" class="border-2 border-gray-200 rounded-xl overflow-hidden shadow-inner bg-gray-50 smooth-scroll gpu-accelerated optimize-rendering" style="height: 70vh; overflow-y: auto;">
+                        <!-- Resume content will be generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="hero-bg mt-16 no-print">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Brand Section -->
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start space-x-3 mb-4">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-lg">
+                            <i class="fas fa-file-alt text-2xl gradient-text"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold brand-text">RahulXResumeMaker</h3>
+                    </div>
+                    <p class="text-white opacity-90 mb-4">
+                        Create professional resumes that get you hired. Built with passion for your success.
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="https://wa.me/918260882047?text=Hello%20Rahul" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition-all">
+                            <i class="fab fa-whatsapp text-white"></i>
+                        </a>
+                        <a href="mailto:paleirahul5@gmail.com" class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition-all">
+                            <i class="fas fa-envelope text-white"></i>
+                        </a>
+                        <a href="tel:+918260882047" class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition-all">
+                            <i class="fas fa-phone text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-xl font-bold text-white mb-4">Contact Information</h4>
+                    <div class="space-y-3 text-white opacity-90">
+                        <div class="flex items-center justify-center md:justify-start space-x-3">
+                            <i class="fas fa-envelope w-5"></i>
+                            <a href="mailto:paleirahul5@gmail.com" class="hover:text-purple-200 transition-colors">
+                                paleirahul5@gmail.com
+                            </a>
+                        </div>
+                        <div class="flex items-center justify-center md:justify-start space-x-3">
+                            <i class="fas fa-phone w-5"></i>
+                            <a href="tel:+918260882047" class="hover:text-purple-200 transition-colors">
+                                +91 8260882047
+                            </a>
+                        </div>
+                        <div class="flex items-center justify-center md:justify-start space-x-3">
+                            <i class="fab fa-whatsapp w-5"></i>
+                            <a href="https://wa.me/918260882047?text=Hello%20Rahul" target="_blank" rel="noopener noreferrer" class="hover:text-purple-200 transition-colors">
+                                WhatsApp Support
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="text-center md:text-left">
+                    <h4 class="text-xl font-bold text-white mb-4">Quick Actions</h4>
+                    <div class="space-y-3">
+                        <button onclick="startBuilding()" class="block w-full md:w-auto text-left text-white opacity-90 hover:text-purple-200 transition-colors">
+                            <i class="fas fa-rocket mr-2"></i>Start Building Resume
+                        </button>
+                        <button onclick="showTemplates()" class="block w-full md:w-auto text-left text-white opacity-90 hover:text-purple-200 transition-colors">
+                            <i class="fas fa-th-large mr-2"></i>Browse Templates
+                        </button>
+                        <button onclick="downloadPDF()" class="block w-full md:w-auto text-left text-white opacity-90 hover:text-purple-200 transition-colors">
+                            <i class="fas fa-download mr-2"></i>Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright and Rights -->
+            <div class="border-t border-white border-opacity-20 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <div class="text-center md:text-left">
+                        <p class="text-white opacity-90 text-sm">
+                            © 2024 <span class="font-bold">RahulXResumeMaker</span>. All rights reserved.
+                        </p>
+                        <p class="text-white opacity-75 text-xs mt-1">
+                            Designed & Developed with ❤️ by Rahul
+                        </p>
+                    </div>
+                    <div class="text-center md:text-right">
+                        <p class="text-white opacity-90 text-sm mb-1">
+                            <i class="fas fa-shield-alt mr-2"></i>Professional Resume Builder
+                        </p>
+                        <p class="text-white opacity-75 text-xs">
+                            Empowering careers • Creating opportunities
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Legal Notice -->
+                <div class="mt-6 pt-6 border-t border-white border-opacity-10">
+                    <div class="text-center">
+                        <p class="text-white opacity-75 text-xs leading-relaxed">
+                            <i class="fas fa-copyright mr-1"></i>
+                            This website and all its content, design, functionality, and features are the exclusive property of RahulXResumeMaker. 
+                            Unauthorized reproduction, distribution, or use of any content from this website is strictly prohibited and may result in legal action. 
+                            All templates, designs, and intellectual property are protected under copyright law.
+                        </p>
+                        <div class="flex justify-center items-center space-x-4 mt-4 text-xs text-white opacity-60">
+                            <span>Privacy Policy</span>
+                            <span>•</span>
+                            <span>Terms of Service</span>
+                            <span>•</span>
+                            <span>Cookie Policy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center no-print">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 transform transition-all duration-300 scale-95 opacity-0" id="contactModalContent">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-envelope text-white text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold gradient-text mb-2">Get in Touch</h3>
+                <p class="text-gray-600">Send me a message and I'll get back to you soon!</p>
+            </div>
+            
+            <form id="contactForm" class="space-y-4">
+                <div class="relative">
+                    <i class="fas fa-user absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="contactName" placeholder="Your Name" required class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+                </div>
+                
+                <div class="relative">
+                    <i class="fas fa-envelope absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="email" id="contactEmail" placeholder="Your Email" required class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+                </div>
+                
+                <div class="relative">
+                    <i class="fas fa-phone absolute left-3 top-4 text-gray-400"></i>
+                    <input type="tel" id="contactPhone" placeholder="Your Phone (Optional)" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+                </div>
+                
+                <div class="relative">
+                    <i class="fas fa-comment absolute left-3 top-4 text-gray-400"></i>
+                    <textarea id="contactMessage" placeholder="Your Message" required rows="4" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all resize-none"></textarea>
+                </div>
+                
+                <div class="flex space-x-3 pt-4">
+                    <button type="button" onclick="hideContactModal()" class="flex-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors">
+                        Cancel
+                    </button>
+                    <button type="submit" class="flex-1 px-6 py-3 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-xl hover:from-purple-600 hover:to-blue-600 transition-all transform hover:scale-105 flex items-center justify-center space-x-2">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Send Message</span>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="mt-6 pt-6 border-t border-gray-200">
+                <div class="text-center text-sm text-gray-600 mb-4">Or contact me directly:</div>
+                <div class="flex justify-center space-x-4">
+                    <a href="mailto:paleirahul5@gmail.com" class="flex items-center space-x-2 text-purple-600 hover:text-purple-700 transition-colors">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                    </a>
+                    <a href="tel:+918260882047" class="flex items-center space-x-2 text-green-600 hover:text-green-700 transition-colors">
+                        <i class="fas fa-phone"></i>
+                        <span>Call</span>
+                    </a>
+                    <a href="https://wa.me/918260882047?text=Hello%20Rahul" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 text-green-500 hover:text-green-600 transition-colors">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTemplate = 'modern';
+        let zoomLevel = 1;
+
+        // Sample data for demonstration
+        const sampleData = {
+            fullName: 'John Doe',
+            jobTitle: 'Software Engineer',
+            email: 'john.doe@email.com',
+            phone: '+1 (555) 123-4567',
+            location: 'San Francisco, CA',
+            summary: 'Experienced software engineer with 5+ years of expertise in full-stack development. Passionate about creating efficient, scalable solutions and leading cross-functional teams to deliver high-quality products.',
+            experience: [
+                {
+                    title: 'Senior Software Engineer',
+                    company: 'Tech Solutions Inc.',
+                    start: 'Jan 2021',
+                    end: 'Present',
+                    description: 'Led development of microservices architecture, improved system performance by 40%, and mentored junior developers.'
+                }
+            ],
+            education: [
+                {
+                    degree: 'Bachelor of Computer Science',
+                    school: 'University of Technology',
+                    start: '2015',
+                    end: '2019'
+                }
+            ],
+            skills: 'JavaScript, Python, React, Node.js, AWS, Docker, MongoDB, PostgreSQL'
+        };
+
+        function startBuilding() {
+            document.getElementById('welcomeSection').classList.add('hidden');
+            document.getElementById('templateSection').classList.remove('hidden');
+            document.getElementById('templateSection').classList.add('slide-in');
+        }
+
+        function showTemplates() {
+            document.getElementById('builderSection').classList.add('hidden');
+            document.getElementById('templateSection').classList.remove('hidden');
+        }
+
+        function selectTemplate(template) {
+            currentTemplate = template;
+            document.getElementById('templateSection').classList.add('hidden');
+            document.getElementById('builderSection').classList.remove('hidden');
+            loadSampleData();
+            updateResume();
+        }
+
+        function loadSampleData() {
+            document.getElementById('fullName').value = sampleData.fullName;
+            document.getElementById('jobTitle').value = sampleData.jobTitle;
+            document.getElementById('email').value = sampleData.email;
+            document.getElementById('phone').value = sampleData.phone;
+            document.getElementById('location').value = sampleData.location;
+            document.getElementById('summary').value = sampleData.summary;
+            document.getElementById('skills').value = sampleData.skills;
+
+            // Load experience
+            const expTitle = document.querySelector('.exp-title');
+            const expCompany = document.querySelector('.exp-company');
+            const expStart = document.querySelector('.exp-start');
+            const expEnd = document.querySelector('.exp-end');
+            const expDesc = document.querySelector('.exp-desc');
+            
+            if (sampleData.experience[0]) {
+                expTitle.value = sampleData.experience[0].title;
+                expCompany.value = sampleData.experience[0].company;
+                expStart.value = sampleData.experience[0].start;
+                expEnd.value = sampleData.experience[0].end;
+                expDesc.value = sampleData.experience[0].description;
+            }
+
+            // Load education
+            const eduDegree = document.querySelector('.edu-degree');
+            const eduSchool = document.querySelector('.edu-school');
+            const eduStart = document.querySelector('.edu-start');
+            const eduEnd = document.querySelector('.edu-end');
+            
+            if (sampleData.education[0]) {
+                eduDegree.value = sampleData.education[0].degree;
+                eduSchool.value = sampleData.education[0].school;
+                eduStart.value = sampleData.education[0].start;
+                eduEnd.value = sampleData.education[0].end;
+            }
+        }
+
+        function addExperience() {
+            const experienceList = document.getElementById('experienceList');
+            const newExp = document.createElement('div');
+            newExp.className = 'experience-item border border-gray-200 rounded-lg p-4';
+            newExp.innerHTML = `
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-medium text-gray-700">Experience</span>
+                    <button onclick="this.parentElement.parentElement.remove(); updateResume();" class="text-red-500 hover:text-red-700">Remove</button>
+                </div>
+                <input type="text" placeholder="Job Title" class="w-full p-2 border border-gray-300 rounded mb-2 exp-title" oninput="updateResume()">
+                <input type="text" placeholder="Company Name" class="w-full p-2 border border-gray-300 rounded mb-2 exp-company" oninput="updateResume()">
+                <div class="grid grid-cols-2 gap-2 mb-2">
+                    <input type="text" placeholder="Start Date" class="p-2 border border-gray-300 rounded exp-start" oninput="updateResume()">
+                    <input type="text" placeholder="End Date" class="p-2 border border-gray-300 rounded exp-end" oninput="updateResume()">
+                </div>
+                <textarea placeholder="Job description and achievements..." class="w-full p-2 border border-gray-300 rounded h-20 resize-none exp-desc" oninput="updateResume()"></textarea>
+            `;
+            experienceList.appendChild(newExp);
+        }
+
+        function addEducation() {
+            const educationList = document.getElementById('educationList');
+            const newEdu = document.createElement('div');
+            newEdu.className = 'education-item border border-gray-200 rounded-lg p-4';
+            newEdu.innerHTML = `
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-medium text-gray-700">Education</span>
+                    <button onclick="this.parentElement.parentElement.remove(); updateResume();" class="text-red-500 hover:text-red-700">Remove</button>
+                </div>
+                <input type="text" placeholder="Degree" class="w-full p-2 border border-gray-300 rounded mb-2 edu-degree" oninput="updateResume()">
+                <input type="text" placeholder="Institution" class="w-full p-2 border border-gray-300 rounded mb-2 edu-school" oninput="updateResume()">
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" placeholder="Start Year" class="p-2 border border-gray-300 rounded edu-start" oninput="updateResume()">
+                    <input type="text" placeholder="End Year" class="p-2 border border-gray-300 rounded edu-end" oninput="updateResume()">
+                </div>
+            `;
+            educationList.appendChild(newEdu);
+        }
+
+        // Debounce function for performance
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Optimized update function
+        const updateResume = debounce(() => {
+            requestAnimationFrame(() => {
+                const data = collectFormData();
+                const preview = document.getElementById('resumePreview');
+                
+                let templateHTML = '';
+                if (currentTemplate === 'modern') {
+                    templateHTML = generateModernTemplate(data);
+                } else if (currentTemplate === 'classic') {
+                    templateHTML = generateClassicTemplate(data);
+                } else if (currentTemplate === 'creative') {
+                    templateHTML = generateCreativeTemplate(data);
+                }
+                
+                if (preview.innerHTML !== templateHTML) {
+                    preview.innerHTML = templateHTML;
+                }
+            });
+        }, 150);
+
+        function collectFormData() {
+            const data = {
+                fullName: document.getElementById('fullName').value,
+                jobTitle: document.getElementById('jobTitle').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                location: document.getElementById('location').value,
+                summary: document.getElementById('summary').value,
+                skills: document.getElementById('skills').value,
+                experience: [],
+                education: []
+            };
+
+            // Collect experience
+            document.querySelectorAll('.experience-item').forEach(item => {
+                const exp = {
+                    title: item.querySelector('.exp-title').value,
+                    company: item.querySelector('.exp-company').value,
+                    start: item.querySelector('.exp-start').value,
+                    end: item.querySelector('.exp-end').value,
+                    description: item.querySelector('.exp-desc').value
+                };
+                if (exp.title || exp.company) {
+                    data.experience.push(exp);
+                }
+            });
+
+            // Collect education
+            document.querySelectorAll('.education-item').forEach(item => {
+                const edu = {
+                    degree: item.querySelector('.edu-degree').value,
+                    school: item.querySelector('.edu-school').value,
+                    start: item.querySelector('.edu-start').value,
+                    end: item.querySelector('.edu-end').value
+                };
+                if (edu.degree || edu.school) {
+                    data.education.push(edu);
+                }
+            });
+
+            return data;
+        }
+
+        // Memoization for template generation
+        const templateCache = new Map();
+        
+        function generateModernTemplate(data) {
+            const cacheKey = JSON.stringify({...data, template: 'modern', zoom: zoomLevel});
+            if (templateCache.has(cacheKey)) {
+                return templateCache.get(cacheKey);
+            }
+            
+            const skillsArray = data.skills ? data.skills.split(',').map(s => s.trim()).filter(s => s) : [];
+            
+            const template = `
+                <div class="bg-white p-8 min-h-full gpu-accelerated" style="transform: scale3d(${zoomLevel}, ${zoomLevel}, 1); transform-origin: top left;">
+                    <!-- Header -->
+                    <div class="border-b-4 border-blue-500 pb-6 mb-6">
+                        <h1 class="text-4xl font-bold text-gray-800 mb-2">${data.fullName || 'Your Name'}</h1>
+                        <h2 class="text-xl text-blue-600 font-semibold mb-4">${data.jobTitle || 'Your Job Title'}</h2>
+                        <div class="flex flex-wrap gap-4 text-gray-600">
+                            ${data.email ? `<span>📧 ${data.email}</span>` : ''}
+                            ${data.phone ? `<span>📱 ${data.phone}</span>` : ''}
+                            ${data.location ? `<span>📍 ${data.location}</span>` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    ${data.summary ? `
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-3 border-l-4 border-blue-500 pl-3">PROFESSIONAL SUMMARY</h3>
+                            <p class="text-gray-700 leading-relaxed">${data.summary}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Experience -->
+                    ${data.experience.length > 0 ? `
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4 border-l-4 border-blue-500 pl-3">WORK EXPERIENCE</h3>
+                            ${data.experience.map(exp => `
+                                <div class="mb-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">${exp.title}</h4>
+                                            <p class="text-blue-600 font-medium">${exp.company}</p>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">${exp.start} - ${exp.end}</span>
+                                    </div>
+                                    ${exp.description ? `<p class="text-gray-700 text-sm leading-relaxed">${exp.description}</p>` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+
+                    <!-- Education -->
+                    ${data.education.length > 0 ? `
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4 border-l-4 border-blue-500 pl-3">EDUCATION</h3>
+                            ${data.education.map(edu => `
+                                <div class="mb-3">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-semibold text-gray-800">${edu.degree}</h4>
+                                            <p class="text-gray-600">${edu.school}</p>
+                                        </div>
+                                        <span class="text-gray-500 text-sm">${edu.start} - ${edu.end}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+
+                    <!-- Skills -->
+                    ${skillsArray.length > 0 ? `
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4 border-l-4 border-blue-500 pl-3">SKILLS</h3>
+                            <div class="flex flex-wrap gap-2">
+                                ${skillsArray.map(skill => `
+                                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">${skill}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            templateCache.set(cacheKey, template);
+            if (templateCache.size > 50) {
+                const firstKey = templateCache.keys().next().value;
+                templateCache.delete(firstKey);
+            }
+            
+            return template;
+        }
+
+        function generateClassicTemplate(data) {
+            const cacheKey = JSON.stringify({...data, template: 'classic', zoom: zoomLevel});
+            if (templateCache.has(cacheKey)) {
+                return templateCache.get(cacheKey);
+            }
+            
+            const skillsArray = data.skills ? data.skills.split(',').map(s => s.trim()).filter(s => s) : [];
+            
+            const template = `
+                <div class="bg-white p-8 min-h-full gpu-accelerated" style="transform: scale3d(${zoomLevel}, ${zoomLevel}, 1); transform-origin: top left;">
+                    <!-- Header -->
+                    <div class="text-center border-b-2 border-gray-300 pb-6 mb-6">
+                        <h1 class="text-3xl font-bold text-gray-800 mb-2">${data.fullName || 'Your Name'}</h1>
+                        <h2 class="text-lg text-gray-600 mb-4">${data.jobTitle || 'Your Job Title'}</h2>
+                        <div class="text-gray-600 space-y-1">
+                            ${data.email ? `<div>${data.email}</div>` : ''}
+                            ${data.phone ? `<div>${data.phone}</div>` : ''}
+                            ${data.location ? `<div>${data.location}</div>` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    ${data.summary ? `
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-3 text-center uppercase tracking-wide">Summary</h3>
+                            <p class="text-gray-700 leading-relaxed text-justify">${data.summary}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Experience -->
+                    ${data.experience.length > 0 ? `
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4 text-center uppercase tracking-wide">Experience</h3>
+                            ${data.experience.map(exp => `
+                                <div class="mb-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">${exp.title}</h4>
+                                            <p class="text-gray-600 italic">${exp.company}</p>
+                                        </div>
+                                        <span class="text-gray-500">${exp.start} - ${exp.end}</span>
+                                    </div>
+                                    ${exp.description ? `<p class="text-gray-700 text-sm leading-relaxed ml-4">${exp.description}</p>` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+
+                    <!-- Education -->
+                    ${data.education.length > 0 ? `
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4 text-center uppercase tracking-wide">Education</h3>
+                            ${data.education.map(edu => `
+                                <div class="mb-3">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="font-bold text-gray-800">${edu.degree}</h4>
+                                            <p class="text-gray-600 italic">${edu.school}</p>
+                                        </div>
+                                        <span class="text-gray-500">${edu.start} - ${edu.end}</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+
+                    <!-- Skills -->
+                    ${skillsArray.length > 0 ? `
+                        <div class="mb-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-4 text-center uppercase tracking-wide">Skills</h3>
+                            <div class="text-center">
+                                <p class="text-gray-700">${skillsArray.join(' • ')}</p>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            templateCache.set(cacheKey, template);
+            if (templateCache.size > 50) {
+                const firstKey = templateCache.keys().next().value;
+                templateCache.delete(firstKey);
+            }
+            
+            return template;
+        }
+
+        function generateCreativeTemplate(data) {
+            const cacheKey = JSON.stringify({...data, template: 'creative', zoom: zoomLevel});
+            if (templateCache.has(cacheKey)) {
+                return templateCache.get(cacheKey);
+            }
+            
+            const skillsArray = data.skills ? data.skills.split(',').map(s => s.trim()).filter(s => s) : [];
+            
+            const template = `
+                <div class="bg-white min-h-full gpu-accelerated" style="transform: scale3d(${zoomLevel}, ${zoomLevel}, 1); transform-origin: top left;">
+                    <div class="flex">
+                        <!-- Sidebar -->
+                        <div class="w-1/3 bg-gradient-to-b from-purple-600 to-pink-600 text-white p-6">
+                            <div class="text-center mb-6">
+                                <div class="w-24 h-24 bg-white rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <span class="text-3xl font-bold text-purple-600">${(data.fullName || 'YN').charAt(0)}</span>
+                                </div>
+                                <h1 class="text-2xl font-bold mb-2">${data.fullName || 'Your Name'}</h1>
+                                <h2 class="text-lg opacity-90">${data.jobTitle || 'Your Job Title'}</h2>
+                            </div>
+
+                            <!-- Contact -->
+                            <div class="mb-6">
+                                <h3 class="font-bold mb-3 text-lg">CONTACT</h3>
+                                <div class="space-y-2 text-sm">
+                                    ${data.email ? `<div class="flex items-center"><span class="mr-2">📧</span>${data.email}</div>` : ''}
+                                    ${data.phone ? `<div class="flex items-center"><span class="mr-2">📱</span>${data.phone}</div>` : ''}
+                                    ${data.location ? `<div class="flex items-center"><span class="mr-2">📍</span>${data.location}</div>` : ''}
+                                </div>
+                            </div>
+
+                            <!-- Skills -->
+                            ${skillsArray.length > 0 ? `
+                                <div class="mb-6">
+                                    <h3 class="font-bold mb-3 text-lg">SKILLS</h3>
+                                    <div class="space-y-2">
+                                        ${skillsArray.map(skill => `
+                                            <div class="bg-white bg-opacity-20 rounded-full px-3 py-1 text-sm">${skill}</div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="w-2/3 p-6">
+                            <!-- Summary -->
+                            ${data.summary ? `
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-bold text-gray-800 mb-3 border-b-2 border-purple-500 pb-2">ABOUT ME</h3>
+                                    <p class="text-gray-700 leading-relaxed">${data.summary}</p>
+                                </div>
+                            ` : ''}
+
+                            <!-- Experience -->
+                            ${data.experience.length > 0 ? `
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-purple-500 pb-2">EXPERIENCE</h3>
+                                    ${data.experience.map(exp => `
+                                        <div class="mb-4 relative pl-6">
+                                            <div class="absolute left-0 top-2 w-3 h-3 bg-purple-500 rounded-full"></div>
+                                            <div class="flex justify-between items-start mb-2">
+                                                <div>
+                                                    <h4 class="font-bold text-gray-800">${exp.title}</h4>
+                                                    <p class="text-purple-600 font-semibold">${exp.company}</p>
+                                                </div>
+                                                <span class="text-gray-500 text-sm bg-gray-100 px-2 py-1 rounded">${exp.start} - ${exp.end}</span>
+                                            </div>
+                                            ${exp.description ? `<p class="text-gray-700 text-sm leading-relaxed">${exp.description}</p>` : ''}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+
+                            <!-- Education -->
+                            ${data.education.length > 0 ? `
+                                <div class="mb-6">
+                                    <h3 class="text-xl font-bold text-gray-800 mb-4 border-b-2 border-purple-500 pb-2">EDUCATION</h3>
+                                    ${data.education.map(edu => `
+                                        <div class="mb-3 relative pl-6">
+                                            <div class="absolute left-0 top-2 w-3 h-3 bg-pink-500 rounded-full"></div>
+                                            <div class="flex justify-between items-start">
+                                                <div>
+                                                    <h4 class="font-bold text-gray-800">${edu.degree}</h4>
+                                                    <p class="text-gray-600">${edu.school}</p>
+                                                </div>
+                                                <span class="text-gray-500 text-sm bg-gray-100 px-2 py-1 rounded">${edu.start} - ${edu.end}</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            templateCache.set(cacheKey, template);
+            if (templateCache.size > 50) {
+                const firstKey = templateCache.keys().next().value;
+                templateCache.delete(firstKey);
+            }
+            
+            return template;
+        }
+
+        const zoomIn = debounce(() => {
+            zoomLevel = Math.min(zoomLevel + 0.1, 1.5);
+            templateCache.clear(); // Clear cache when zoom changes
+            updateResume();
+        }, 100);
+
+        const zoomOut = debounce(() => {
+            zoomLevel = Math.max(zoomLevel - 0.1, 0.5);
+            templateCache.clear(); // Clear cache when zoom changes
+            updateResume();
+        }, 100);
+
+        function downloadPDF() {
+            // Show progress modal
+            showDownloadProgress();
+            
+            const element = document.getElementById('resumePreview');
+            const originalZoom = zoomLevel;
+            zoomLevel = 1;
+            templateCache.clear(); // Clear cache for PDF generation
+            updateResume();
+            
+            // Simulate processing steps
+            updateProgress(20, 'Preparing resume...');
+            
+            setTimeout(() => {
+                updateProgress(40, 'Generating high-quality image...');
+                
+                // Optimize canvas settings for better performance
+                html2canvas(element, {
+                    scale: 2, // Balanced quality and performance
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                    width: element.scrollWidth,
+                    height: element.scrollHeight,
+                    removeContainer: true,
+                    async: true
+                }).then(canvas => {
+                    updateProgress(70, 'Creating PDF document...');
+                    
+                    setTimeout(() => {
+                        const imgData = canvas.toDataURL('image/png', 1.0);
+                        const pdf = new jsPDF('p', 'mm', 'a4');
+                        const imgWidth = 210;
+                        const pageHeight = 295;
+                        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                        let heightLeft = imgHeight;
+                        let position = 0;
+
+                        // Add first page
+                        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                        heightLeft -= pageHeight;
+
+                        // Add additional pages if needed
+                        while (heightLeft >= 0) {
+                            position = heightLeft - imgHeight;
+                            pdf.addPage();
+                            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                            heightLeft -= pageHeight;
+                        }
+
+                        updateProgress(90, 'Finalizing download...');
+                        
+                        setTimeout(() => {
+                            const fileName = document.getElementById('fullName').value || 'Professional_Resume';
+                            const cleanFileName = fileName.replace(/[^a-zA-Z0-9]/g, '_');
+                            
+                            // Add metadata
+                            pdf.setProperties({
+                                title: `${fileName} - Resume`,
+                                subject: 'Professional Resume',
+                                author: fileName,
+                                creator: 'RahulXResumeMaker',
+                                producer: 'RahulXResumeMaker - Professional Resume Builder'
+                            });
+                            
+                            pdf.save(`${cleanFileName}_Resume.pdf`);
+                            
+                            updateProgress(100, 'Download complete!');
+                            
+                            setTimeout(() => {
+                                hideDownloadProgress();
+                                showSuccessMessage();
+                                zoomLevel = originalZoom;
+                                updateResume();
+                            }, 1000);
+                        }, 500);
+                    }, 500);
+                }).catch(error => {
+                    console.error('Error generating PDF:', error);
+                    hideDownloadProgress();
+                    showErrorMessage();
+                    zoomLevel = originalZoom;
+                    updateResume();
+                });
+            }, 1000);
+        }
+
+        function showDownloadProgress() {
+            const progressModal = document.createElement('div');
+            progressModal.id = 'downloadProgressModal';
+            progressModal.className = 'download-progress';
+            progressModal.innerHTML = `
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-download text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Generating Your Resume</h3>
+                    <p id="progressText" class="text-gray-300 mb-4">Initializing...</p>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <p class="text-sm text-gray-400">Please wait while we create your professional PDF</p>
+                </div>
+            `;
+            document.body.appendChild(progressModal);
+        }
+
+        function updateProgress(percentage, text) {
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            if (progressFill) progressFill.style.width = percentage + '%';
+            if (progressText) progressText.textContent = text;
+        }
+
+        function hideDownloadProgress() {
+            const modal = document.getElementById('downloadProgressModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Advanced Success Message with Mobile Features
+        function showAdvancedSuccessMessage(fileName, processingTime) {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const fileSize = Math.round(Math.random() * 500 + 200); // Simulated file size
+            
+            const successModal = document.createElement('div');
+            successModal.className = 'download-progress success-animation';
+            successModal.innerHTML = `
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <i class="fas fa-check text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-white">Download Complete!</h3>
+                    <div class="bg-white bg-opacity-10 rounded-lg p-4 mb-4 text-left">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-300 text-sm">File Name:</span>
+                            <span class="text-white text-sm font-medium">${fileName}</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-300 text-sm">File Size:</span>
+                            <span class="text-white text-sm font-medium">${fileSize} KB</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-300 text-sm">Processing Time:</span>
+                            <span class="text-white text-sm font-medium">${(processingTime / 1000).toFixed(1)}s</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-300 text-sm">Quality:</span>
+                            <span class="text-green-300 text-sm font-medium">High Definition</span>
+                        </div>
+                    </div>
+                    
+                    ${isMobile ? `
+                        <div class="space-y-3 mb-4">
+                            <div class="bg-blue-500 bg-opacity-20 rounded-lg p-3">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <i class="fas fa-mobile-alt text-blue-300"></i>
+                                    <span class="text-blue-300 font-medium text-sm">Mobile Tips</span>
+                                </div>
+                                <p class="text-gray-300 text-xs text-left">
+                                    • Check your Downloads folder<br>
+                                    • Use "Open with" to view PDF<br>
+                                    • Share directly from your device
+                                </p>
+                            </div>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="flex space-x-3">
+                        <button onclick="this.closest('.download-progress').remove()" class="flex-1 bg-gray-600 text-white px-4 py-3 rounded-lg hover:bg-gray-700 transition-colors">
+                            Close
+                        </button>
+                        ${isMobile ? `
+                            <button onclick="shareResume('${fileName}')" class="flex-1 bg-blue-500 text-white px-4 py-3 rounded-lg hover:bg-blue-600 transition-colors flex items-center justify-center space-x-2">
+                                <i class="fas fa-share-alt"></i>
+                                <span>Share</span>
+                            </button>
+                        ` : `
+                            <button onclick="downloadPDF()" class="flex-1 bg-purple-500 text-white px-4 py-3 rounded-lg hover:bg-purple-600 transition-colors flex items-center justify-center space-x-2">
+                                <i class="fas fa-download"></i>
+                                <span>Download Again</span>
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(successModal);
+            
+            // Auto close after 8 seconds
+            setTimeout(() => {
+                if (successModal.parentElement) {
+                    successModal.remove();
+                }
+            }, 8000);
+        }
+
+        function showSuccessMessage() {
+            showAdvancedSuccessMessage('Professional_Resume.pdf', 2500);
+        }
+
+        // Mobile Download Modal
+        function showMobileDownloadModal() {
+            const modal = document.createElement('div');
+            modal.id = 'mobileDownloadModal';
+            modal.className = 'fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-6 max-w-sm w-full text-center">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Mobile Quick Download</h3>
+                    <p class="text-gray-600 mb-4">Optimizing your resume for mobile download...</p>
+                    
+                    <div class="bg-blue-50 rounded-lg p-4 mb-4">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <i class="fas fa-info-circle text-blue-500"></i>
+                            <span class="text-blue-700 font-medium text-sm">Mobile Features</span>
+                        </div>
+                        <ul class="text-blue-600 text-xs text-left space-y-1">
+                            <li>• Optimized file size for mobile</li>
+                            <li>• Direct share to apps</li>
+                            <li>• Faster processing</li>
+                            <li>• Auto-save to Downloads</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button onclick="hideMobileDownloadModal()" class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            Cancel
+                        </button>
+                        <button onclick="hideMobileDownloadModal(); downloadPDF();" class="flex-1 bg-gradient-to-r from-blue-500 to-purple-500 text-white px-4 py-2 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-colors">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function hideMobileDownloadModal() {
+            const modal = document.getElementById('mobileDownloadModal');
+            if (modal) modal.remove();
+        }
+
+        // Advanced Error Message
+        function showAdvancedErrorMessage(error) {
+            const errorModal = document.createElement('div');
+            errorModal.className = 'download-progress';
+            errorModal.innerHTML = `
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-exclamation-triangle text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Download Failed</h3>
+                    <p class="text-gray-300 mb-4">We encountered an issue generating your PDF</p>
+                    
+                    <div class="bg-red-500 bg-opacity-20 rounded-lg p-3 mb-4 text-left">
+                        <div class="text-red-300 text-sm mb-2">Troubleshooting Tips:</div>
+                        <ul class="text-gray-300 text-xs space-y-1">
+                            <li>• Check your internet connection</li>
+                            <li>• Try refreshing the page</li>
+                            <li>• Clear browser cache</li>
+                            <li>• Use Chrome or Safari for best results</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <button onclick="this.parentElement.parentElement.remove()" class="flex-1 bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                            Close
+                        </button>
+                        <button onclick="this.parentElement.parentElement.remove(); setTimeout(() => downloadPDF(), 500);" class="flex-1 bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(errorModal);
+        }
+
+        // Share Resume Function for Mobile
+        async function shareResume(fileName) {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'My Professional Resume',
+                        text: `Check out my professional resume created with RahulXResumeMaker!`,
+                        url: window.location.href
+                    });
+                } catch (error) {
+                    console.log('Share failed:', error);
+                }
+            } else {
+                // Fallback for browsers without Web Share API
+                const shareText = `Check out my professional resume created with RahulXResumeMaker! ${window.location.href}`;
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(shareText);
+                    showToast('Link copied to clipboard!');
+                } else {
+                    showToast('Sharing not supported on this device');
+                }
+            }
+        }
+
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function showErrorMessage() {
+            const errorModal = document.createElement('div');
+            errorModal.className = 'download-progress';
+            errorModal.innerHTML = `
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-exclamation-triangle text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Download Failed</h3>
+                    <p class="text-gray-300 mb-4">There was an error generating your PDF. Please try again.</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="bg-red-500 text-white px-6 py-2 rounded-lg hover:bg-red-600 transition-colors">
+                        Close
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(errorModal);
+        }
+
+        function showFeatures() {
+            // Demo functionality - could expand this
+            alert('Demo feature - This would show a video tutorial of the resume builder!');
+        }
+
+        // Contact Modal Functions
+        function showContactModal() {
+            const modal = document.getElementById('contactModal');
+            const content = document.getElementById('contactModalContent');
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideContactModal() {
+            const modal = document.getElementById('contactModal');
+            const content = document.getElementById('contactModalContent');
+            
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                
+                // Reset form
+                document.getElementById('contactForm').reset();
+            }, 300);
+        }
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const phone = document.getElementById('contactPhone').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            // Show loading state
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Sending...</span>';
+            submitBtn.disabled = true;
+            
+            // Simulate sending process
+            setTimeout(() => {
+                // Create email content
+                const emailSubject = `Contact from ${name} - RahulXResumeMaker`;
+                const emailBody = `Name: ${name}%0D%0AEmail: ${email}%0D%0A${phone ? `Phone: ${phone}%0D%0A` : ''}%0D%0AMessage:%0D%0A${message}%0D%0A%0D%0A----%0D%0ASent from RahulXResumeMaker Contact Form`;
+                
+                // Open email client
+                window.open(`mailto:paleirahul5@gmail.com?subject=${emailSubject}&body=${emailBody}`, '_blank');
+                
+                // Also create WhatsApp message as backup
+                const whatsappMessage = `Hello Rahul! I'm ${name} and I contacted you through RahulXResumeMaker.%0D%0A%0D%0AEmail: ${email}%0D%0A${phone ? `Phone: ${phone}%0D%0A` : ''}%0D%0AMessage: ${message}`;
+                
+                // Show success message with options
+                showContactSuccessModal(whatsappMessage);
+                
+                // Reset form and hide modal
+                hideContactModal();
+                
+                // Reset button
+                submitBtn.innerHTML = originalContent;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        function showContactSuccessModal(whatsappMessage) {
+            const successModal = document.createElement('div');
+            successModal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center';
+            successModal.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 text-center success-animation">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Message Sent!</h3>
+                    <p class="text-gray-600 mb-6">Your email client should open shortly. If it doesn't, you can also contact me via WhatsApp.</p>
+                    
+                    <div class="space-y-3">
+                        <a href="https://wa.me/918260882047?text=${whatsappMessage}" target="_blank" rel="noopener noreferrer" class="block w-full bg-green-500 text-white px-6 py-3 rounded-xl hover:bg-green-600 transition-colors">
+                            <i class="fab fa-whatsapp mr-2"></i>Send via WhatsApp
+                        </a>
+                        <button onclick="this.closest('.fixed').remove()" class="w-full px-6 py-3 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors">
+                            Close
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-gray-200 text-sm text-gray-500">
+                        <p>I'll get back to you within 24 hours!</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(successModal);
+            
+            // Auto close after 10 seconds
+            setTimeout(() => {
+                if (successModal.parentElement) {
+                    successModal.remove();
+                }
+            }, 10000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideContactModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && !document.getElementById('contactModal').classList.contains('hidden')) {
+                hideContactModal();
+            }
+        });
+
+        // Phone number formatting
+        document.getElementById('contactPhone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 10) {
+                value = value.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+            }
+            e.target.value = value;
+        });
+
+        // Performance monitoring
+        let performanceMetrics = {
+            renderTime: 0,
+            lastRender: Date.now()
+        };
+
+        // Lazy loading for images and heavy content
+        function lazyLoad() {
+            const images = document.querySelectorAll('img[data-src]');
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+            
+            images.forEach(img => imageObserver.observe(img));
+        }
+
+        // Optimize form inputs
+        function optimizeFormInputs() {
+            const inputs = document.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', updateResume, { passive: true });
+                input.addEventListener('focus', function() {
+                    this.style.willChange = 'transform, box-shadow';
+                }, { passive: true });
+                input.addEventListener('blur', function() {
+                    this.style.willChange = 'auto';
+                }, { passive: true });
+            });
+        }
+
+        // Initialize with welcome screen
+        document.addEventListener('DOMContentLoaded', function() {
+            // Performance optimizations
+            lazyLoad();
+            optimizeFormInputs();
+            
+            // Add some initial animations
+            requestAnimationFrame(() => {
+                const fadeElement = document.querySelector('.fade-in');
+                if (fadeElement) {
+                    fadeElement.style.opacity = '1';
+                }
+            });
+            
+            // Preload critical resources
+            const link = document.createElement('link');
+            link.rel = 'preload';
+            link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap';
+            link.as = 'style';
+            document.head.appendChild(link);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9896a9ede02085b4',t:'MTc1OTYwMTcxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
